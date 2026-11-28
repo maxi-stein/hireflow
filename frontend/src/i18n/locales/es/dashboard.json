@@ -8,11 +8,12 @@
     "pendingReviews": "Evaluaciones Pendientes"
   },
   "candidatesPerJob": {
-    "title": "Candidatos por Trabajo Activo"
+    "title": "Candidatos por Oferta Activa"
   },
   "applicationsPerWeek": {
     "title": "Postulaciones Recibidas",
     "label": "Postulaciones",
+    "viewApplications": "Ver Postulaciones",
     "empty": "No hay datos suficientes"
   },
   "pendingReviews": {

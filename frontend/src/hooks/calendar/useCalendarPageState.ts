@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { notifications } from '@mantine/notifications';
-import { useInterviewsQuery, useUpdateInterviewMutation } from '../api/useInterviews';
+import { useMyInterviewsQuery, useUpdateInterviewMutation } from '../api/useInterviews';
 import { useJobOffersQuery } from '../api/useJobOffers';
 import type { Interview } from '../../services/interview.service';
 import { InterviewStatus } from '../../services/interview.service';
@@ -42,7 +42,7 @@ export function useCalendarPageState() {
   const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
   const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
 
-  const { data: interviewsData, isLoading: isLoadingInterviews } = useInterviewsQuery({
+  const { data: interviewsData, isLoading: isLoadingInterviews } = useMyInterviewsQuery({
     start_date: startOfMonth.toISOString(),
     end_date: endOfMonth.toISOString(),
     limit: 100,

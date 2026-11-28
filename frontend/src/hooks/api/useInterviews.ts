@@ -19,6 +19,13 @@ export function useInterviewsQuery(filters?: InterviewFilters) {
   });
 }
 
+export function useMyInterviewsQuery(filters?: Omit<InterviewFilters, 'employeeId'>) {
+  return useQuery({
+    queryKey: [...INTERVIEWS_QUERY_KEY, 'my-interviews', filters],
+    queryFn: () => interviewService.getMyInterviews(filters),
+  });
+}
+
 export function useInterviewQuery(id: string) {
   return useQuery({
     queryKey: [...INTERVIEWS_QUERY_KEY, 'detail', id],

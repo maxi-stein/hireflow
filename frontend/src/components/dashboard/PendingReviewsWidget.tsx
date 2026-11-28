@@ -1,19 +1,26 @@
-import { Box, Title, Group, Button, Stack, Text } from '@mantine/core';
+import { Box, Title, Group, Button, Stack, Text, Pagination } from '@mantine/core';
 import { CardBox } from '../shared/CardBox';
 import { IconExternalLink } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { DashboardListItem } from './DashboardListItem';
+import type { PendingReviewItem } from '../../hooks/dashboard/useDashboardData';
 
 interface PendingReviewsWidgetProps {
-  pendingReviews: any[];
+  pendingReviews: PendingReviewItem[];
   isDark: boolean;
   onViewAll: () => void;
+  page?: number;
+  totalPages?: number;
+  onPageChange?: (page: number) => void;
 }
 
 export function PendingReviewsWidget({
   pendingReviews,
   isDark,
   onViewAll,
+  page = 1,
+  totalPages = 1,
+  onPageChange,
 }: PendingReviewsWidgetProps) {
   const { t } = useTranslation('dashboard');
 
@@ -46,27 +53,36 @@ export function PendingReviewsWidget({
           <Text c="dimmed" size="sm">{t('pendingReviews.empty')}</Text>
         </Box>
       ) : (
-        <Stack gap={2}>
-          {pendingReviews.flatMap((interview) => {
-            return (interview.applications || []).map((app: any) => {
-              const candidate = app.candidate;
-              const jobOffer = app.job_offer;
+        <>
+          <Stack gap={2}>
+            {pendingReviews.map((item) => (
+              <DashboardListItem
+                key={item.id}
+                date={item.scheduledTime}
+                candidateName={item.candidateName}
+                candidateId={item.candidateId}
+                color="orange"
+                position={item.position}
+              />
+            ))}
+          </Stack>
 
-              if (!candidate || !jobOffer) return null;
-
-              return (
-                <DashboardListItem
-                  key={`${interview.id}-${app.id}`}
-                  date={interview.scheduled_time}
-                  candidateName={`${candidate.user?.first_name} ${candidate.user?.last_name}`}
-                  candidateId={candidate.id}
-                  color="orange"
-                  position={jobOffer.position}
-                />
-              );
-            });
-          })}
-        </Stack>
+          {totalPages > 1 && onPageChange && (
+            <Group
+              justify="center"
+              mt="md"
+              pt="sm"
+              style={{ borderTop: `1px solid ${isDark ? '#334155' : '#f1f5f9'}` }}
+            >
+              <Pagination
+                total={totalPages}
+                value={page}
+                onChange={onPageChange}
+                size="sm"
+              />
+            </Group>
+          )}
+        </>
       )}
     </CardBox>
   );

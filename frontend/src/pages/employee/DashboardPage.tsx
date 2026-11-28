@@ -21,7 +21,13 @@ export const DashboardPage = () => {
     stats,
     maxCandidates,
     pendingReviews,
+    reviewsPage,
+    reviewsTotalPages,
+    setReviewsPage,
     upcomingInterviews,
+    interviewsPage,
+    interviewsTotalPages,
+    setInterviewsPage,
   } = useDashboardData();
 
   if (isLoading || !metrics) {
@@ -44,6 +50,7 @@ export const DashboardPage = () => {
           <ApplicationsPerWeekChart
             data={metrics.applicationsPerWeek || []}
             isDark={isDark}
+            onViewApplications={() => navigate('/manage/candidates/applications')}
           />
           <CandidatesPerJobWidget
             candidatesPerJob={metrics.candidatesPerJob || []}
@@ -58,11 +65,17 @@ export const DashboardPage = () => {
             pendingReviews={pendingReviews}
             isDark={isDark}
             onViewAll={() => navigate('/manage/reviews')}
+            page={reviewsPage}
+            totalPages={reviewsTotalPages}
+            onPageChange={setReviewsPage}
           />
           <UpcomingInterviewsWidget
             upcomingInterviews={upcomingInterviews}
             isDark={isDark}
             onViewCalendar={() => navigate('/manage/interviews')}
+            page={interviewsPage}
+            totalPages={interviewsTotalPages}
+            onPageChange={setInterviewsPage}
           />
         </SimpleGrid>
       </Stack>

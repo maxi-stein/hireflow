@@ -65,23 +65,38 @@ export interface InterviewFilters {
 
 export interface UpdateInterviewDto extends Partial<CreateInterviewDto> {}
 
+const buildInterviewQueryParams = (filters?: InterviewFilters): URLSearchParams => {
+  const params = new URLSearchParams();
+  if (filters) {
+    if (filters.page) params.append('page', filters.page.toString());
+    if (filters.limit) params.append('limit', filters.limit.toString());
+    if (filters.applicationId) params.append('applicationId', filters.applicationId);
+    if (filters.employeeId) params.append('employeeId', filters.employeeId);
+    if (filters.candidate_application_id)
+      params.append('candidate_application_id', filters.candidate_application_id);
+    if (filters.start_date) params.append('start_date', filters.start_date);
+    if (filters.end_date) params.append('end_date', filters.end_date);
+    if (filters.status) params.append('status', filters.status.join(','));
+    if (filters.order) params.append('order', filters.order);
+  }
+  return params;
+};
+
 export const interviewService = {
   getAll: async (filters?: InterviewFilters): Promise<PaginatedResponse<Interview>> => {
-    const params = new URLSearchParams();
-    if (filters) {
-      if (filters.page) params.append('page', filters.page.toString());
-      if (filters.limit) params.append('limit', filters.limit.toString());
-      if (filters.applicationId) params.append('applicationId', filters.applicationId);
-      if (filters.employeeId) params.append('employeeId', filters.employeeId);
-      if (filters.candidate_application_id)
-        params.append('candidate_application_id', filters.candidate_application_id);
-      if (filters.start_date) params.append('start_date', filters.start_date);
-      if (filters.end_date) params.append('end_date', filters.end_date);
-      if (filters.status) params.append('status', filters.status.join(','));
-      if (filters.order) params.append('order', filters.order);
-    }
+    const params = buildInterviewQueryParams(filters);
     const response = await apiClient.get<PaginatedResponse<Interview>>(
       `/interviews?${params.toString()}`,
+    );
+    return response.data;
+  },
+
+  getMyInterviews: async (
+    filters?: Omit<InterviewFilters, 'employeeId'>,
+  ): Promise<PaginatedResponse<Interview>> => {
+    const params = buildInterviewQueryParams(filters);
+    const response = await apiClient.get<PaginatedResponse<Interview>>(
+      `/interviews/my-interviews?${params.toString()}`,
     );
     return response.data;
   },

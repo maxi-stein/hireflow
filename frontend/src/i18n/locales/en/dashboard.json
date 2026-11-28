@@ -13,6 +13,7 @@
   "applicationsPerWeek": {
     "title": "Applications Received",
     "label": "Applications",
+    "viewApplications": "View Applications",
     "empty": "Not enough data"
   },
   "pendingReviews": {

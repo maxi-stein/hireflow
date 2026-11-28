@@ -1,22 +1,41 @@
-import { Title, Text } from '@mantine/core';
+import { Title, Text, Group, Button } from '@mantine/core';
 import { LineChart } from '@mantine/charts';
 import '@mantine/charts/styles.css';
+import { IconExternalLink } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { CardBox } from '../shared/CardBox';
 
 interface ApplicationsPerWeekChartProps {
   data: Array<{ date: string; count: number }>;
   isDark: boolean;
+  onViewApplications?: () => void;
 }
 
-export function ApplicationsPerWeekChart({ data, isDark }: ApplicationsPerWeekChartProps) {
+export function ApplicationsPerWeekChart({
+  data,
+  isDark,
+  onViewApplications,
+}: ApplicationsPerWeekChartProps) {
   const { t } = useTranslation('dashboard');
 
   return (
     <CardBox isDark={isDark} variant="gradient" style={{ padding: '24px' }}>
-      <Title order={4} mb="lg" fw={700} style={{ color: isDark ? '#f1f5f9' : '#0f172a' }}>
-        {t('applicationsPerWeek.title')}
-      </Title>
+      <Group justify="space-between" mb="lg">
+        <Title order={4} fw={700} style={{ color: isDark ? '#f1f5f9' : '#0f172a' }}>
+          {t('applicationsPerWeek.title')}
+        </Title>
+        {onViewApplications && (
+          <Button
+            variant="subtle"
+            size="xs"
+            rightSection={<IconExternalLink size={13} />}
+            onClick={onViewApplications}
+            style={{ fontWeight: 600 }}
+          >
+            {t('applicationsPerWeek.viewApplications')}
+          </Button>
+        )}
+      </Group>
       {data && data.length > 0 ? (
         <LineChart
           h={220}
