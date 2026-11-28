@@ -41,22 +41,22 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  * 2. USERS & CANDIDATES
  * ============================================================
  *
- * ALICE DEV
- *   Email: alice.dev@example.com
+ * ALICE MILLER
+ *   Email: alice@example.com
  *   User ID: 550e8400-e29b-41d4-a716-446655440002
  *   Candidate ID: 550e8400-e29b-41d4-a716-446655440004
  *   Location: Buenos Aires, Argentina
  *   Headline: Full Stack Developer
  *
- * BOB DEV
- *   Email: bob.dev@example.com
+ * BOB CARTER
+ *   Email: bob@example.com
  *   User ID: 550e8400-e29b-41d4-a716-446655440003
  *   Candidate ID: 550e8400-e29b-41d4-a716-446655440005
  *   Location: Montevideo, Uruguay
  *   Headline: Senior Backend Developer
  *
- * CHARLIE DEV
- *   Email: charlie.dev@example.com
+ * CHARLIE BROOKS
+ *   Email: charlie@example.com
  *   User ID: 550e8400-e29b-41d4-a716-446655440090
  *   Candidate ID: 550e8400-e29b-41d4-a716-446655440091
  *   Location: Santiago, Chile
@@ -80,13 +80,13 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  * 3. WORK EXPERIENCES
  * ============================================================
  *
- * ALICE DEV
+ * ALICE MILLER
  *   Experience 1 - Acme Corp
  *     ID: 550e8400-e29b-41d4-a716-446655440040
  *   Experience 2 - Globex
  *     ID: 550e8400-e29b-41d4-a716-446655440041
  *
- * BOB DEV
+ * BOB CARTER
  *   Experience 1 - Initech
  *     ID: 550e8400-e29b-41d4-a716-446655440042
  *   Experience 2 - Hooli
@@ -96,13 +96,13 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  * 4. EDUCATIONS
  * ============================================================
  *
- * ALICE DEV
+ * ALICE MILLER
  *   MIT - Computer Science
  *     ID: 550e8400-e29b-41d4-a716-446655440060
  *   Stanford - Software Engineering
  *     ID: 550e8400-e29b-41d4-a716-446655440061
  *
- * BOB DEV
+ * BOB CARTER
  *   UBA - Computer Science
  *     ID: 550e8400-e29b-41d4-a716-446655440062
  *   Coursera - Cloud Computing
@@ -158,7 +158,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  * 7. CANDIDATE APPLICATIONS
  * ============================================================
  *
- * ALICE DEV
+ * ALICE MILLER
  *   Full Stack Developer:
  *     ID: 550e8400-e29b-41d4-a716-446655440008
  *     Status: IN_PROGRESS
@@ -167,7 +167,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  *     ID: 550e8400-e29b-41d4-a716-446655440009
  *     Status: APPLIED
  *
- * BOB DEV
+ * BOB CARTER
  *   Full Stack Developer:
  *     ID: 550e8400-e29b-41d4-a716-44665544000a
  *     Status: IN_PROGRESS
@@ -180,7 +180,7 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  *     ID: 550e8400-e29b-41d4-a716-44665544040b
  *     Status: IN_PROGRESS
  *
- * CHARLIE DEV
+ * CHARLIE BROOKS
  *   Full Stack Developer:
  *     ID: 550e8400-e29b-41d4-a716-446655440092
  *     Status: IN_PROGRESS
@@ -211,13 +211,6 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  * 8. INTERVIEWS
  * ============================================================
  *
- *   Entrevista Inicial - Alice
- *     ID: 550e8400-e29b-41d4-a716-446655440050
- *     Type: INDIVIDUAL
- *     Status: SCHEDULED
- *     Scheduled: 2026-12-03 10:00:00 (Jueves 03 de Diciembre 2026)
- *     Scheduled: 2026-12-03 10:00:00
- *
  *   Entrevista Inicial - Bob
  *     ID: 550e8400-e29b-41d4-a716-446655440300
  *     Type: INDIVIDUAL
@@ -230,35 +223,17 @@ import { MigrationInterface, QueryRunner } from 'typeorm';
  *     Status: SCHEDULED
  *     Scheduled: 2026-12-07 10:00:00 (Lunes 07 de Diciembre 2026)
  *
- *   Entrevista HR - George
- *     ID: 550e8400-e29b-41d4-a716-446655440407
- *     Type: INDIVIDUAL
- *     Status: SCHEDULED
- *     Scheduled: 2026-12-08 11:00:00 (Martes 08 de Diciembre 2026)
- *
  *   Entrevista HR - Fiona
  *     ID: 550e8400-e29b-41d4-a716-446655440408
  *     Type: INDIVIDUAL
  *     Status: SCHEDULED
  *     Scheduled: 2026-12-09 14:00:00 (Miércoles 09 de Diciembre 2026)
  *
- *   Panel QA Automation - Bob
- *     ID: 550e8400-e29b-41d4-a716-446655440409
- *     Type: INDIVIDUAL
- *     Status: SCHEDULED
- *     Scheduled: 2026-12-10 15:00:00 (Jueves 10 de Diciembre 2026)
- *
  *   Entrevista Técnica - Alice
  *     ID: 550e8400-e29b-41d4-a716-446655440110
  *     Type: INDIVIDUAL
  *     Status: SCHEDULED
  *     Scheduled: 2026-12-11 14:00:00 (Viernes 11 de Diciembre 2026)
- *
- *   Entrevista Técnica - Alice
- *     ID: 550e8400-e29b-41d4-a716-446655440110
- *     Type: INDIVIDUAL
- *     Status: SCHEDULED
- *     Scheduled: 2026-12-11 14:00:00
  *
  *   Entrevista Inicial Full Stack - Charlie
  *     ID: 550e8400-e29b-41d4-a716-44665544040a
@@ -283,11 +258,11 @@ export class SeedData9999999999999 implements MigrationInterface {
          '$2a$10$jiAFi1FhyXfpfAojltsQ8u1p8akSuXkT2ZIxW3ovcQ75bqnekQ5/2', 'employee', NOW(), NOW()),
         ('550e8400-e29b-41d4-a716-446655440084', 'Robert', 'Johnson', 'manager@hireflow.com', 
          '$2a$10$jiAFi1FhyXfpfAojltsQ8u1p8akSuXkT2ZIxW3ovcQ75bqnekQ5/2', 'employee', NOW(), NOW()),
-        ('550e8400-e29b-41d4-a716-446655440002', 'Alice', 'Dev', 'alice.dev@example.com', 
+        ('550e8400-e29b-41d4-a716-446655440002', 'Alice', 'Miller', 'alice@example.com', 
          '$2a$10$jiAFi1FhyXfpfAojltsQ8u1p8akSuXkT2ZIxW3ovcQ75bqnekQ5/2', 'candidate', NOW(), NOW()),
-        ('550e8400-e29b-41d4-a716-446655440003', 'Bob', 'Dev', 'bob.dev@example.com', 
+        ('550e8400-e29b-41d4-a716-446655440003', 'Bob', 'Carter', 'bob@example.com', 
          '$2a$10$jiAFi1FhyXfpfAojltsQ8u1p8akSuXkT2ZIxW3ovcQ75bqnekQ5/2', 'candidate', NOW(), NOW()),
-        ('550e8400-e29b-41d4-a716-446655440090', 'Charlie', 'Dev', 'charlie.dev@example.com', 
+        ('550e8400-e29b-41d4-a716-446655440090', 'Charlie', 'Brooks', 'charlie@example.com', 
          '$2a$10$jiAFi1FhyXfpfAojltsQ8u1p8akSuXkT2ZIxW3ovcQ75bqnekQ5/2', 'candidate', NOW(), NOW()),
         ('550e8400-e29b-41d4-a716-446655440400', 'George', 'Martin', 'george@example.com', '$2a$10$jiAFi1FhyXfpfAojltsQ8u1p8akSuXkT2ZIxW3ovcQ75bqnekQ5/2', 'candidate', NOW(), NOW()),
         ('550e8400-e29b-41d4-a716-446655440402', 'Fiona', 'Gallagher', 'fiona@example.com', '$2a$10$jiAFi1FhyXfpfAojltsQ8u1p8akSuXkT2ZIxW3ovcQ75bqnekQ5/2', 'candidate', NOW(), NOW())
@@ -417,15 +392,15 @@ export class SeedData9999999999999 implements MigrationInterface {
       INSERT INTO "candidate_applications" 
         ("id", "job_offer_id", "candidate_id", "status", "created_at", "updated_at")
       VALUES 
-        ('550e8400-e29b-41d4-a716-446655440008', '550e8400-e29b-41d4-a716-446655440006', '550e8400-e29b-41d4-a716-446655440004', 'IN_PROGRESS', '2026-10-12 11:30:00', '2026-11-15 14:00:00'),
-        ('550e8400-e29b-41d4-a716-446655440009', '550e8400-e29b-41d4-a716-446655440007', '550e8400-e29b-41d4-a716-446655440004', 'APPLIED', '2026-10-14 16:20:00', '2026-10-14 16:20:00'),
-        ('550e8400-e29b-41d4-a716-44665544000a', '550e8400-e29b-41d4-a716-446655440006', '550e8400-e29b-41d4-a716-446655440005', 'IN_PROGRESS', '2026-10-15 09:45:00', '2026-11-18 10:30:00'),
-        ('550e8400-e29b-41d4-a716-44665544000b', '550e8400-e29b-41d4-a716-446655440007', '550e8400-e29b-41d4-a716-446655440005', 'IN_PROGRESS', '2026-10-16 14:10:00', '2026-11-10 11:00:00'),
-        ('550e8400-e29b-41d4-a716-446655440092', '550e8400-e29b-41d4-a716-446655440006', '550e8400-e29b-41d4-a716-446655440091', 'IN_PROGRESS', '2026-10-18 10:00:00', '2026-11-20 16:00:00'),
-        ('550e8400-e29b-41d4-a716-446655440405', '550e8400-e29b-41d4-a716-446655440404', '550e8400-e29b-41d4-a716-446655440401', 'IN_PROGRESS', '2026-10-20 15:30:00', '2026-11-12 11:00:00'),
-        ('550e8400-e29b-41d4-a716-446655440406', '550e8400-e29b-41d4-a716-446655440404', '550e8400-e29b-41d4-a716-446655440403', 'IN_PROGRESS', '2026-10-22 11:15:00', '2026-11-14 15:45:00'),
-        ('550e8400-e29b-41d4-a716-44665544040b', '550e8400-e29b-41d4-a716-446655440100', '550e8400-e29b-41d4-a716-446655440005', 'IN_PROGRESS', '2026-10-25 10:00:00', '2026-11-19 12:00:00'),
-        ('550e8400-e29b-41d4-a716-44665544009a', '550e8400-e29b-41d4-a716-446655440098', '550e8400-e29b-41d4-a716-446655440091', 'APPLIED', '2026-10-28 17:00:00', '2026-10-28 17:00:00'),
+        ('550e8400-e29b-41d4-a716-446655440008', '550e8400-e29b-41d4-a716-446655440006', '550e8400-e29b-41d4-a716-446655440004', 'IN_PROGRESS', '2026-11-12 11:30:00', '2026-11-15 14:00:00'),
+        ('550e8400-e29b-41d4-a716-446655440009', '550e8400-e29b-41d4-a716-446655440007', '550e8400-e29b-41d4-a716-446655440004', 'APPLIED', '2026-11-14 16:20:00', '2026-11-14 16:20:00'),
+        ('550e8400-e29b-41d4-a716-44665544000a', '550e8400-e29b-41d4-a716-446655440006', '550e8400-e29b-41d4-a716-446655440005', 'IN_PROGRESS', '2026-11-15 09:45:00', '2026-11-18 10:30:00'),
+        ('550e8400-e29b-41d4-a716-44665544000b', '550e8400-e29b-41d4-a716-446655440007', '550e8400-e29b-41d4-a716-446655440005', 'IN_PROGRESS', '2026-11-16 14:10:00', '2026-11-10 11:00:00'),
+        ('550e8400-e29b-41d4-a716-446655440092', '550e8400-e29b-41d4-a716-446655440006', '550e8400-e29b-41d4-a716-446655440091', 'IN_PROGRESS', '2026-11-18 10:00:00', '2026-11-20 16:00:00'),
+        ('550e8400-e29b-41d4-a716-446655440405', '550e8400-e29b-41d4-a716-446655440404', '550e8400-e29b-41d4-a716-446655440401', 'IN_PROGRESS', '2026-11-20 15:30:00', '2026-11-12 11:00:00'),
+        ('550e8400-e29b-41d4-a716-446655440406', '550e8400-e29b-41d4-a716-446655440404', '550e8400-e29b-41d4-a716-446655440403', 'IN_PROGRESS', '2026-11-22 11:15:00', '2026-11-14 15:45:00'),
+        ('550e8400-e29b-41d4-a716-44665544040b', '550e8400-e29b-41d4-a716-446655440100', '550e8400-e29b-41d4-a716-446655440005', 'IN_PROGRESS', '2026-11-25 10:00:00', '2026-11-19 12:00:00'),
+        ('550e8400-e29b-41d4-a716-44665544009a', '550e8400-e29b-41d4-a716-446655440098', '550e8400-e29b-41d4-a716-446655440091', 'APPLIED', '2026-11-28 17:00:00', '2026-11-28 17:00:00'),
         ('550e8400-e29b-41d4-a716-44665544040c', '550e8400-e29b-41d4-a716-446655440007', '550e8400-e29b-41d4-a716-446655440401', 'APPLIED', '2026-11-02 09:20:00', '2026-11-02 09:20:00'),
         ('550e8400-e29b-41d4-a716-44665544040d', '550e8400-e29b-41d4-a716-446655440007', '550e8400-e29b-41d4-a716-446655440403', 'APPLIED', '2026-11-04 14:40:00', '2026-11-04 14:40:00')
     `);
@@ -478,12 +453,9 @@ export class SeedData9999999999999 implements MigrationInterface {
       INSERT INTO "interviews" 
         ("id", "title", "type", "scheduled_time", "meeting_link", "status", "created_at", "updated_at")
       VALUES 
-        ('550e8400-e29b-41d4-a716-446655440050', 'Entrevista Inicial', 'INDIVIDUAL', '2026-12-03 10:00:00', 'https://meet.google.com/abc-defg-hij', 'SCHEDULED', '2026-11-20 09:00:00', '2026-11-20 09:00:00'),
         ('550e8400-e29b-41d4-a716-446655440300', 'Entrevista Inicial', 'INDIVIDUAL', '2026-12-04 11:00:00', 'https://meet.google.com/abc-defg-hij', 'SCHEDULED', '2026-11-20 10:00:00', '2026-11-20 10:00:00'),
         ('550e8400-e29b-41d4-a716-446655440301', 'Entrevista Inicial', 'INDIVIDUAL', '2026-12-07 10:00:00', 'https://meet.google.com/abc-defg-hij', 'SCHEDULED', '2026-11-20 11:00:00', '2026-11-20 11:00:00'),
-        ('550e8400-e29b-41d4-a716-446655440407', 'Entrevista HR', 'INDIVIDUAL', '2026-12-08 11:00:00', 'https://meet.google.com/george', 'SCHEDULED', '2026-11-20 12:00:00', '2026-11-20 12:00:00'),
         ('550e8400-e29b-41d4-a716-446655440408', 'Entrevista HR', 'INDIVIDUAL', '2026-12-09 14:00:00', 'https://meet.google.com/fiona', 'SCHEDULED', '2026-11-20 13:00:00', '2026-11-20 13:00:00'),
-        ('550e8400-e29b-41d4-a716-446655440409', 'Panel QA Automation', 'INDIVIDUAL', '2026-12-10 15:00:00', 'https://meet.google.com/bob', 'SCHEDULED', '2026-11-20 14:00:00', '2026-11-20 14:00:00'),
         (
           '550e8400-e29b-41d4-a716-446655440110',
           'Entrevista Técnica',
@@ -501,16 +473,13 @@ export class SeedData9999999999999 implements MigrationInterface {
       INSERT INTO "interview_applications" 
         ("interview_id", "candidate_application_id")
       VALUES 
-        ('550e8400-e29b-41d4-a716-446655440050', '550e8400-e29b-41d4-a716-446655440008'),
         (
           '550e8400-e29b-41d4-a716-446655440110',
           '550e8400-e29b-41d4-a716-446655440008'
         ),
         ('550e8400-e29b-41d4-a716-446655440300', '550e8400-e29b-41d4-a716-44665544000a'),
         ('550e8400-e29b-41d4-a716-446655440301', '550e8400-e29b-41d4-a716-446655440092'),
-        ('550e8400-e29b-41d4-a716-446655440407', '550e8400-e29b-41d4-a716-446655440405'),
         ('550e8400-e29b-41d4-a716-446655440408', '550e8400-e29b-41d4-a716-446655440406'),
-        ('550e8400-e29b-41d4-a716-446655440409', '550e8400-e29b-41d4-a716-44665544040b'),
         ('550e8400-e29b-41d4-a716-44665544040a', '550e8400-e29b-41d4-a716-446655440092')
     `);
 
@@ -518,8 +487,6 @@ export class SeedData9999999999999 implements MigrationInterface {
       INSERT INTO "employee_interviews" 
         ("interview_id", "employee_id")
       VALUES 
-        ('550e8400-e29b-41d4-a716-446655440050', '550e8400-e29b-41d4-a716-446655440083'),
-        ('550e8400-e29b-41d4-a716-446655440050', '550e8400-e29b-41d4-a716-446655440081'),
         ('550e8400-e29b-41d4-a716-446655440110', '550e8400-e29b-41d4-a716-446655440083'),
         ('550e8400-e29b-41d4-a716-446655440110', '550e8400-e29b-41d4-a716-446655440081'),
         ('550e8400-e29b-41d4-a716-446655440110', '550e8400-e29b-41d4-a716-446655440085'),
@@ -527,9 +494,7 @@ export class SeedData9999999999999 implements MigrationInterface {
         ('550e8400-e29b-41d4-a716-446655440300', '550e8400-e29b-41d4-a716-446655440081'),
         ('550e8400-e29b-41d4-a716-446655440301', '550e8400-e29b-41d4-a716-446655440083'),
         ('550e8400-e29b-41d4-a716-446655440301', '550e8400-e29b-41d4-a716-446655440081'),
-        ('550e8400-e29b-41d4-a716-446655440407', '550e8400-e29b-41d4-a716-446655440081'),
         ('550e8400-e29b-41d4-a716-446655440408', '550e8400-e29b-41d4-a716-446655440081'),
-        ('550e8400-e29b-41d4-a716-446655440409', '550e8400-e29b-41d4-a716-446655440081'),
         ('550e8400-e29b-41d4-a716-44665544040a', '550e8400-e29b-41d4-a716-446655440081')
     `);
   }

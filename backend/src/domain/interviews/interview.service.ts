@@ -219,7 +219,12 @@ export class InterviewService {
     }
 
     if (employeeId) {
-      queryBuilder.andWhere('interviewer.id = :employeeId', { employeeId });
+      queryBuilder.innerJoin(
+        'interview.interviewers',
+        'filter_interviewer',
+        'filter_interviewer.id = :employeeId',
+        { employeeId },
+      );
     }
 
     if (start_date && end_date) {

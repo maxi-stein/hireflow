@@ -7,6 +7,7 @@ import {
   Param,
   Delete,
   Query,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { CreateInterviewDto } from './dto/create-interview.dto';
@@ -17,6 +18,7 @@ import { RequireUserType } from '../auth/decorators/roles.decorator';
 import { UserTypeGuard } from '../auth/guards/roles.guard';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { UserType } from '../users/interfaces/user.enum';
+import { JwtUser } from '../users/interfaces/jwt.user';
 import { UuidValidationPipe } from '../../shared/pipes';
 import { CanAccessUser } from '../auth/guards/can-access.guard';
 
@@ -37,6 +39,17 @@ export class InterviewController {
   @UseGuards(UserTypeGuard) 
   findAll(@Query() filterInterviewDto: FilterInterviewsDto) {
     return this.interviewService.findAll(filterInterviewDto);
+  }
+
+  @Get('my-interviews')
+  @RequireUserType(UserType.EMPLOYEE)
+  @UseGuards(UserTypeGuard)
+  findMyInterviews(
+    @Req() req: Request & { user: JwtUser },
+    @Query() filterInterviewDto: FilterInterviewsDto,
+  ) {
+    const employeeId = req.user.entity_id;
+    return this.interviewService.findAll({ ...filterInterviewDto, employeeId });
   }
 
   @Get(':id')
