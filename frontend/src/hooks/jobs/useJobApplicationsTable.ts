@@ -2,7 +2,6 @@ import { useState, useMemo } from 'react';
 import { useDebouncedValue } from '@mantine/hooks';
 import { useAllCandidateApplicationsQuery } from '../api/useCandidateApplications';
 import { ApplicationStatus } from '../../services/candidate-application.service';
-import { useCandidateTechExperience } from '../profile/useCandidateTechExperience';
 
 interface UseJobApplicationsTableOptions {
   jobOfferId: string;
@@ -23,8 +22,6 @@ export function useJobApplicationsTable({ jobOfferId, limit = 5 }: UseJobApplica
     status: statusFilter !== 'all' ? [statusFilter as ApplicationStatus] : undefined,
     exclude_status: ApplicationStatus.HIRED,
   });
-
-  const techStats = useCandidateTechExperience(allApplications?.data || []);
 
   const sortedApplications = useMemo(() => {
     return (allApplications?.data || [])
@@ -57,7 +54,6 @@ export function useJobApplicationsTable({ jobOfferId, limit = 5 }: UseJobApplica
     setStatusFilter,
     allApplications,
     isLoading,
-    techStats,
     sortedApplications,
   };
 }

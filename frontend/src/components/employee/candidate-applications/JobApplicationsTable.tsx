@@ -44,7 +44,6 @@ export function JobApplicationsTable({
     setStatusFilter,
     allApplications,
     isLoading,
-    techStats,
     sortedApplications,
   } = useJobApplicationsTable({ jobOfferId });
 
@@ -109,7 +108,6 @@ export function JobApplicationsTable({
                 key={application.id}
                 application={application}
                 jobOfferId={jobOfferId}
-                techStats={techStats}
                 isDark={isDark}
               />
             ))}

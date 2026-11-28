@@ -1,23 +1,20 @@
 import { Table, Group, Box, Text, Badge, Tooltip, ActionIcon } from '@mantine/core';
-import { IconEye, IconScale, IconStarFilled } from '@tabler/icons-react';
+import { IconEye, IconScale } from '@tabler/icons-react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { CandidateApplication } from '../../../services/candidate-application.service';
 import { CandidateAvatar } from '../../shared/candidate-display/CandidateAvatar';
 import { getApplicationStatusColor } from '../../../utils/application.utils';
-import type { useCandidateTechExperience } from '../../../hooks/profile/useCandidateTechExperience';
 
 interface JobApplicationTableRowProps {
   application: CandidateApplication;
   jobOfferId: string;
-  techStats: ReturnType<typeof useCandidateTechExperience> | null;
   isDark: boolean;
 }
 
 export function JobApplicationTableRow({
   application,
   jobOfferId,
-  techStats,
   isDark,
 }: JobApplicationTableRowProps) {
   const { t } = useTranslation(['applications', 'candidates', 'common']);
@@ -66,7 +63,6 @@ export function JobApplicationTableRow({
             {application.skill_answers.map((answer) => {
               const years = answer.years_of_experience;
               const skillName = answer.job_offer_skill.skill_name;
-              const isTop = techStats ? techStats.isTopCandidateForSkill(skillName, years) : false;
 
               return (
                 <Box
@@ -78,30 +74,19 @@ export function JobApplicationTableRow({
                     padding: '3px 8px',
                     borderRadius: 8,
                     background: isDark ? 'rgba(30, 41, 59, 0.7)' : '#f8fafc',
-                    border: `1px solid ${
-                      isTop
-                        ? (isDark ? 'rgba(245, 158, 11, 0.4)' : '#fde68a')
-                        : (isDark ? '#334155' : '#e2e8f0')
-                    }`,
+                    border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
                     fontSize: '0.75rem',
                     lineHeight: 1.2,
                   }}
                 >
-                  {isTop && (
-                    <Box style={{ color: '#f59e0b', display: 'flex', alignItems: 'center' }}>
-                      <IconStarFilled size={11} />
-                    </Box>
-                  )}
                   <Text size="xs" fw={600} c={isDark ? '#f1f5f9' : '#0f172a'}>
                     {skillName}
                   </Text>
                   <Badge
                     size="xs"
-                    variant={isTop ? 'filled' : 'light'}
+                    variant="light"
                     color={
-                      isTop
-                        ? 'yellow'
-                        : years >= 5
+                      years >= 5
                         ? 'teal'
                         : years >= 3
                         ? 'blue'
