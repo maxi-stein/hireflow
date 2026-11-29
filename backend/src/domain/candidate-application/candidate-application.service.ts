@@ -204,6 +204,8 @@ export class CandidateApplicationService {
 
     const [data, total] = await query.getManyAndCount();
 
+    data.forEach((application) => this.sortSkillAnswers(application));
+
     return {
       data,
       pagination: {
@@ -231,6 +233,19 @@ export class CandidateApplicationService {
       throw new NotFoundException(`Application with ID ${id} not found`);
     }
 
+    return this.sortSkillAnswers(application);
+  }
+
+  private sortSkillAnswers(
+    application: CandidateApplication,
+  ): CandidateApplication {
+    if (application.skill_answers?.length) {
+      application.skill_answers.sort((a, b) =>
+        (a.job_offer_skill?.skill_name ?? '').localeCompare(
+          b.job_offer_skill?.skill_name ?? '',
+        ),
+      );
+    }
     return application;
   }
 
