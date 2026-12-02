@@ -25,7 +25,7 @@ export class AuthController {
   constructor(
     private authService: AuthService,
     private configService: ConfigService,
-  ) {}
+  ) { }
 
   // Shared configuration for the HTTP-only refresh token cookie.
   private get cookieOptions() {
@@ -33,13 +33,14 @@ export class AuthController {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict' as const,
-      path: '/auth/refresh',
+      path: '/auth/refresh', //only accesible through this path
       maxAge: getAuthConfig(this.configService).refreshCookieMaxAge,
     };
   }
 
   // Login for candidates and employees
-  @UseGuards(LocalAuthGuard) // Sets Request.user (if credentials are valid) or throws unauthorized exception
+  @UseGuards(LocalAuthGuard) // Calls validateUser from the service and
+  //Sets Request.user (if credentials are valid) or throws unauthorized exception
   @Post('login')
   @HttpCode(HttpStatus.OK)
   async login(
@@ -57,7 +58,7 @@ export class AuthController {
 
   // Endpoint to refresh the access token using the refresh token cookie.
   // Called by the frontend when the access token expires.
-  @UseGuards(AuthGuard('jwt-refresh'))
+  @UseGuards(AuthGuard('jwt-refresh')) //Calls the handleRequest method and sets req.user
   @Post('refresh')
   async refresh(
     @Request() req,
