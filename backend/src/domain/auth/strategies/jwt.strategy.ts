@@ -13,6 +13,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     });
   }
 
+  //Called automatically
   async validate(payload: any) {
     const jwtUser: any = {
       user_id: payload.user_id, // The actual user_id from users table
