@@ -55,7 +55,7 @@
       "backToList": "Back to List",
       "notFound": "Candidate not found.",
       "rejectModalMessage": "Are you sure you want to reject <1>{{name}}</1>? This action can not be undone later.",
-      "hireModalMessage": "Are you sure you want to hire <1>{{name}}</1>? This will mark the application as HIRED.",
+      "hireModalMessage": "Are you sure you want to hire <bold>{{name}}</bold> for <bold>{{position}}</bold>? This will mark the application as HIRED.",
       "modals": {
         "rejectTitle": "Reject Candidate",
         "rejectMessage": "Are you sure you want to reject <1>{{name}}</1>?<br/><br/>This will change their application status to REJECTED and they will be removed from the comparison.",

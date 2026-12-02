@@ -8,6 +8,7 @@ import { ApplicationStatus } from '../../services/candidate-application.service'
 export interface CandidateActionTarget {
   id: string;
   name: string;
+  position?: string;
 }
 
 export interface UseCandidateActionsOptions {
@@ -25,7 +26,7 @@ export interface UseCandidateActionsReturn {
 
   // Hire state
   candidateToHire: CandidateActionTarget | null;
-  handleHireClick: (applicationId: string, candidateName: string) => void;
+  handleHireClick: (applicationId: string, candidateName: string, position?: string) => void;
   handleConfirmHire: () => Promise<void>;
   handleCancelHire: () => void;
   isHiring: boolean;
@@ -71,8 +72,8 @@ export function useCandidateActions(
     setCandidateToReject(null);
   };
 
-  const handleHireClick = (applicationId: string, candidateName: string) => {
-    setCandidateToHire({ id: applicationId, name: candidateName });
+  const handleHireClick = (applicationId: string, candidateName: string, position?: string) => {
+    setCandidateToHire({ id: applicationId, name: candidateName, position });
   };
 
   const handleConfirmHire = async () => {

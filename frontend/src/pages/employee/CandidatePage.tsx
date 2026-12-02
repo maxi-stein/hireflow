@@ -81,7 +81,10 @@ export function CandidatePage() {
   };
 
   const handleHireClick = (applicationId: string, position: string) => {
-    candidateActions.handleHireClick(applicationId, `candidate for ${position}`);
+    const candidateName = candidate
+      ? `${candidate.user.first_name} ${candidate.user.last_name}`
+      : '';
+    candidateActions.handleHireClick(applicationId, candidateName, position);
   };
 
   const handleScheduleInterview = (applicationId: string) => {
@@ -198,8 +201,8 @@ export function CandidatePage() {
           <Trans
             i18nKey="candidate.actions.hireModalMessage"
             ns="profile"
-            values={{ name: candidateActions.candidateToHire?.name }}
-            components={{ 1: <strong /> }}
+            values={{ name: candidateActions.candidateToHire?.name, position: candidateActions.candidateToHire?.position }}
+            components={{ bold: <strong /> }}
           />
         }
       />

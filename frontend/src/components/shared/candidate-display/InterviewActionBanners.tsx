@@ -126,7 +126,7 @@ export const InterviewActionBanners = ({
                   leftSection={<IconVideo size={14} />}
                   onClick={(e) => e.stopPropagation()}
                 >
-                  {t('card.googleMeet')}
+                  {t('card.meetingLink')}
                 </Button>
               )}
               <Button
