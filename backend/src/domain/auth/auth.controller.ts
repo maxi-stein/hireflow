@@ -74,12 +74,17 @@ export class AuthController {
     return { access_token: tokens.access_token };
   }
 
+  // Frontend redirects to this url when logging in with Google
   @Get('google')
   @UseGuards(AuthGuard('google'))
   async googleAuth(@Request() req) {
-    // Initiates the Google OAuth flow
+    // Initiates the Google OAuth flow. Calls the Google Strategy.
+    // Then passport redirects user to Google consent page.
+    // After OK consent, redirect to /auth/google/callback and
+    // calls the validate method in google strategy 
   }
 
+  //Called after giving consent in Google Consent Page
   @Get('google/callback')
   @UseGuards(AuthGuard('google'))
   async googleAuthRedirect(

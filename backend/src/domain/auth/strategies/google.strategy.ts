@@ -17,8 +17,10 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
       callbackURL: getAuthConfig(configService).googleCallbackUrl,
       scope: ['email', 'profile'],
     });
+    //After calling super(), the user is redirected to Google Consent Page
   }
 
+  //Excecuted when called /auth/google/callback after google consent page
   async validate(
     _accessToken: string,
     _refreshToken: string,
@@ -35,6 +37,7 @@ export class GoogleStrategy extends PassportStrategy(Strategy, 'google') {
       googleId: id,
     };
 
+    // sets the provider id in the user table
     const user = await this.authService.validateGoogleUser(userProfile);
 
     if (!user) {
